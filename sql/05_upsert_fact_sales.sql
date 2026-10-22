@@ -1,0 +1,1 @@
+-- Script to upsert fact sales table
