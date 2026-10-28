@@ -135,7 +135,23 @@ CREATE TABLE stg.territories (
 );
 
 
-
+WITH RECURSIVE DateRange AS (
+    SELECT DATE('1996-07-04') AS full_date
+    UNION ALL
+    SELECT full_date + INTERVAL 1 DAY
+    FROM DateRange
+    WHERE full_date < '1998-05-06'
+)
+INSERT INTO DimDate (date_key, full_date, year, month, day_of_month, day_of_year, day_of_week_number)
+SELECT 
+    YEAR(full_date)*10000 + MONTH(full_date)*100 + DAY(full_date) AS date_key,
+    full_date,
+    YEAR(full_date),
+    MONTH(full_date),
+    DAY(full_date),
+    DAYOFYEAR(full_date),
+    DAYOFWEEK(full_date)
+FROM DateRange;
 
 
 
