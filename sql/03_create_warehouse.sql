@@ -1,7 +1,7 @@
 -- Script to create warehouse star schema (FactSales + Dimensions)
 
 CREATE TABLE DimProducts (
-    product_key INT PRIMARY KEY AUTO_INCREMENT,   -- surrogate key
+    product_key INT PRIMARY KEY IDENTITY,   -- surrogate key
     product_code VARCHAR(50) UNIQUE,        -- natural key
     product_name VARCHAR(200),
     category VARCHAR(100),
@@ -10,7 +10,7 @@ CREATE TABLE DimProducts (
 
 
 CREATE TABLE DimCustomers (
-    customer_key INT PRIMARY KEY AUTO_INCREMENT,
+    customer_key INT PRIMARY KEY IDENTITY,
     customer_id VARCHAR(50) UNIQUE,
     customer_name VARCHAR(200),
     region VARCHAR(100),
@@ -19,7 +19,7 @@ CREATE TABLE DimCustomers (
 
 
 CREATE TABLE DimSuppliers (
-    supplier_key INT PRIMARY KEY AUTO_INCREMENT,
+    supplier_key INT PRIMARY KEY IDENTITY,
     supplier_id VARCHAR(50) UNIQUE,
     supplier_name VARCHAR(200),
     country VARCHAR(100)
@@ -27,7 +27,7 @@ CREATE TABLE DimSuppliers (
 
 
 CREATE TABLE DimDate (
-    date_key INT PRIMARY KEY AUTO_INCREMENT,   -- surrogate key (YYYYMMDD format)
+    date_key INT PRIMARY KEY IDENTITY,   -- surrogate key (YYYYMMDD format)
     full_date DATE,
     year INT,
     month INT,
@@ -38,7 +38,7 @@ CREATE TABLE DimDate (
 
 
 CREATE TABLE FactSales (
-    sales_key INT PRIMARY KEY AUTO_INCREMENT,
+    sales_key INT PRIMARY KEY IDENTITY,
     date_key INT,
     product_key INT,
     customer_key INT,
