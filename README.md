@@ -68,6 +68,7 @@ Date Dimension: Generated from 1990-01-01 to 9999-12-31 with attributes (year, q
 
 Phase 3 – Statistical Analysis
 Step 5: Interpretation
+“ANOVA results show statistically significant differences in average sales across countries.”
 ANOVA test → F-statistic = 4.48, p-value = 0.0115
 
 Քանի որ p-value < 0.05 → Null Hypothesis մերժվում է։
