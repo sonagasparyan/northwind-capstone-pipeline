@@ -67,6 +67,12 @@ Warehouse Schema (dw): Star Schema with fact_sales and dimension tables (dim_cus
 Date Dimension: Generated from 1990-01-01 to 9999-12-31 with attributes (year, quarter, month, week, day, fiscal periods).
 
 Phase 3 – Statistical Analysis
+## Phase 3 – Statistical Analysis
+
+This phase applied statistical techniques (Correlation, Regression, ANOVA, Chi-Square) to evaluate pricing and regional sales patterns. Results show significant positive correlation between discounts and sales, regression confirmed discount impact, ANOVA revealed differences in sales by country, and Chi-Square indicated category-specific discount usage.
+
+Based on these findings, the business should adopt targeted discount campaigns, region-specific marketing strategies, and category-specific promotions to maximize sales performance.
+
 Step 5: Interpretation
 “ANOVA results show statistically significant differences in average sales across countries.”
 ANOVA test → F-statistic = 4.48, p-value = 0.0115
