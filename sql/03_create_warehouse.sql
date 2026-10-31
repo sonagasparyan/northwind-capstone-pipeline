@@ -27,7 +27,7 @@ CREATE TABLE DimSuppliers (
 
 
 CREATE TABLE DimDate (
-    date_key INT PRIMARY KEY,   -- surrogate key (YYYYMMDD format)
+    date_key INT PRIMARY KEY IDENTITY,   -- surrogate key (YYYYMMDD format)
     full_date DATE,
     year INT,
     month INT,

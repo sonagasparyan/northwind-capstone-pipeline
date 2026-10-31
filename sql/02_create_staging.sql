@@ -135,7 +135,40 @@ CREATE TABLE stg.territories (
 );
 
 
+WITH RECURSIVE DateRange AS (
+    SELECT DATE('2026-01-01') AS full_date
+    UNION ALL
+    SELECT full_date + INTERVAL 1 DAY
+    FROM DateRange
+    WHERE full_date < '2026-12-31'
+)
+INSERT INTO DimDate (full_date, year, month, day, weekday, quarter)
+SELECT 
+    full_date,
+    YEAR(full_date),
+    MONTH(full_date),
+    DAY(full_date),
+    DAYNAME(full_date),
+    QUARTER(full_date)
+FROM DateRange;
 
+-- Լրացնենք լրացուցիչ հատկանիշներ
+ALTER TABLE DimDate ADD COLUMN season VARCHAR(10);
+ALTER TABLE DimDate ADD COLUMN fiscal_year VARCHAR(10);
+ALTER TABLE DimDate ADD COLUMN week_of_year INT;
+
+UPDATE DimDate
+SET season = CASE 
+    WHEN month IN (12,1,2) THEN 'Winter'
+    WHEN month IN (3,4,5) THEN 'Spring'
+    WHEN month IN (6,7,8) THEN 'Summer'
+    WHEN month IN (9,10,11) THEN 'Autumn'
+END,
+fiscal_year = CASE 
+    WHEN month >= 10 THEN CONCAT(year, '-', year+1)
+    ELSE CONCAT(year-1, '-', year)
+END,
+week_of_year = WEEK(full_date);
 
 
 
