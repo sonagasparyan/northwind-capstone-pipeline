@@ -119,5 +119,35 @@ Dynamic measures and field parameters
 Detailed installation, database configuration, and pipeline execution instructions will be added after the ETL pipeline has been validated.
 
 10. Project Status
+Core project development completed.
 
-Work in progress. Database architecture, automated ingestion, statistical analysis, and dashboard deliverables are being verified against the capstone requirements.
+- Data ingestion and ETL pipeline completed.
+- MySQL Data Warehouse and Star Schema implemented.
+- Data validation checks passed.
+- Statistical analysis and RFM customer segmentation completed.
+- SQL business analysis completed.
+- Interactive Power BI dashboard created and validated.
+- GitHub publication pending.
+
+
+## Key Findings & Business Insights
+
+The Northwind sales analysis identified the following results:
+
+- **Total Revenue:** $1,265,793.02
+- **Total Orders:** 830
+- **Average Order Value:** $1,525.05
+- **Top Revenue-Generating Product:** Côte de Blaye (~$141.4K)
+- **Top Revenue-Generating Customer:** QUICK-Stop (~$110.3K)
+- **Customer Segmentation:** RFM analysis was performed on 89 purchasing customers.
+
+### Business Recommendations
+
+1. **Customer Retention:** Use RFM segmentation to identify valuable customers and develop targeted retention campaigns.
+2. **Product Strategy:** Monitor top-performing products and optimize inventory planning based on sales demand.
+3. **Sales Performance:** Compare employee and shipper performance to identify opportunities for operational improvement.
+4. **Revenue Monitoring:** Track monthly revenue and month-over-month growth to identify changes in sales performance.
+
+### Data Limitations
+
+The dataset includes partial sales periods in July 1996 and May 1998. Monthly growth figures for these boundary periods should be interpreted carefully.

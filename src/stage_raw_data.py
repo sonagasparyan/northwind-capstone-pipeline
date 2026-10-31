@@ -1,31 +1,49 @@
 # Script to load raw CSVs into staging schema
+from pathlib import Path
+
 import pandas as pd
-from sqlalchemy import create_engine
-from db_connector import get_engine
+
+from src.db_connector import get_engine
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DATA_DIR = BASE_DIR / "data" / "raw"
+
 
 def load_csv_to_staging():
-    engine = get_engine()
+    engine = get_engine("stg")
 
-    csv_files = {
-        "orders": "data/raw/orders.csv",
-        "customers": "data/raw/customers.csv",
-        "products": "data/raw/products.csv",
-        "categories": "data/raw/categories.csv",
-        "suppliers": "data/raw/suppliers.csv",
-        "employees": "data/raw/employees.csv",
-        "order_details": "data/raw/order_details.csv",
-        "shippers": "data/raw/shippers.csv",
-        "regions": "data/raw/regions.csv",
-        "territories": "data/raw/territories.csv",
-        "employee_territories": "data/raw/employee_territories.csv",
-        "customer_demographics": "data/raw/customer_demographics.csv",
-        "customer_customer_demo": "data/raw/customer_customer_demo.csv"
-    }
+    csv_files = sorted(RAW_DATA_DIR.glob("*.csv"))
 
-    for table, path in csv_files.items():
-        df = pd.read_csv(path)
-        df.to_sql(table, engine, schema="stg", if_exists="replace", index=False)
-        print(f"Loaded {table} into staging schema.")
+    if not csv_files:
+        raise FileNotFoundError(
+            f"No CSV files found in {RAW_DATA_DIR}"
+        )
+
+    print(f"Found {len(csv_files)} CSV files.")
+
+    for csv_file in csv_files:
+        table_name = csv_file.stem
+
+        print(f"Loading {csv_file.name}...")
+
+        df = pd.read_csv(csv_file)
+
+        df.to_sql(
+            name=table_name,
+            con=engine,
+            if_exists="replace",
+            index=False
+        )
+
+        print(
+            f"Loaded {len(df)} rows into stg.{table_name}"
+        )
+
+    engine.dispose()
+
+    print("Staging load completed successfully.")
+
 
 if __name__ == "__main__":
     load_csv_to_staging()

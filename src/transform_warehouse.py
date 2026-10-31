@@ -1,27 +1,56 @@
-# Script to transform staging data into warehouse tables
+from pathlib import Path
 
-from db_connector import get_engine
+from sqlalchemy import text
 
-def run_sql_script(engine, script_path):
-    """Կարդում է SQL ֆայլը և աշխատեցնում տվյալների բազայում"""
-    with open(script_path, "r") as file:
-        sql_commands = file.read()
-    with engine.connect() as conn:
-        for command in sql_commands.split(";"):
-            if command.strip():
-                conn.execute(command)
+from src.db_connector import get_engine
 
-def run_transformations():
-    engine = get_engine()
 
-    # 1․ Dimensions update
-    run_sql_script(engine, "sql/04_upsert_dimensions.sql")
+BASE_DIR = Path(__file__).resolve().parent.parent
+SQL_DIR = BASE_DIR / "sql"
 
-    # 2․ FactSales populate
-    run_sql_script(engine, "sql/05_upsert_fact_sales.sql")
 
-    print("✅ Warehouse transformations completed successfully.")
+def execute_sql_file(connection, filename):
+    file_path = SQL_DIR / filename
+
+    if not file_path.exists():
+        raise FileNotFoundError(f"SQL file not found: {file_path}")
+
+    sql = file_path.read_text(encoding="utf-8")
+
+    # Our UPSERT scripts contain a USE dw statement.
+    # The database is already selected by get_engine("dw").
+    statements = [
+        statement.strip()
+        for statement in sql.split(";")
+        if statement.strip()
+    ]
+
+    for statement in statements:
+        connection.execute(text(statement))
+
+    print(f"Executed: {filename}")
+
+
+def transform_warehouse():
+    engine = get_engine("dw")
+
+    try:
+        with engine.begin() as connection:
+            execute_sql_file(
+                connection,
+                "04_upsert_dimensions.sql"
+            )
+
+            execute_sql_file(
+                connection,
+                "05_upsert_fact_sales.sql"
+            )
+
+        print("Warehouse transformation completed successfully.")
+
+    finally:
+        engine.dispose()
+
 
 if __name__ == "__main__":
-    run_transformations()
-
+    transform_warehouse()

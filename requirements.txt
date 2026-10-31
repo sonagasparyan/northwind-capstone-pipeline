@@ -1,6 +1,11 @@
 pandas
+numpy
 sqlalchemy
-pyodbc
-jupyter
+pymysql
+python-dotenv
 scipy
 statsmodels
+matplotlib
+seaborn
+jupyter
+ipykernel
